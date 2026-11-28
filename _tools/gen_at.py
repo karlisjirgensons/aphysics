@@ -14,7 +14,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 import at_common as C          # noqa: E402
 
-VISI = ["fiz10_1", "fiz11_6", "dz_01"]
+VISI = ["fiz10_1", "fiz11_6", "dz_01", "dz_02"]
 
 
 def ieladet(kods):
