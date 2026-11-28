@@ -29,6 +29,7 @@ TEKSTI = {
         "piekrisana": ("By signing up you confirm you are 18+ and agree to "
                        "receive emails about Calcubo. Unsubscribe anytime."),
         "paldies": "Thank you! We'll email you when early access opens.",
+        "linkedin": "Connect with me on LinkedIn",      # tikai angļu lapās
         "slikts_epasts": "Please check the email address.",
         "apstiprini_vecaks": "Please tick the box to confirm you're a parent (18+).",
         "nesanaca": "Couldn't send. Please try again.",

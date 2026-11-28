@@ -48,6 +48,7 @@ CSS = """
 .pl-ievade .pl-poga{flex:1 1 auto}
 .pl-piekr{color:var(--dim);font-size:.78rem;line-height:1.45}
 .pl-zina{font-weight:600}
+.pl-li{display:flex;width:100%;margin-top:.6rem;background:#0A66C2;color:#fff}
 .pl-zina.ok{color:#047857}
 .pl-zina.kluda{color:#B91C1C}
 .pl-sl{position:absolute;width:1px;height:1px;overflow:hidden;

@@ -18,6 +18,7 @@ izskats - tumss_stils, video augšā - video_bloks.
 
 Lapas secība: video -> e-pasta forma ar «Esmu vecāks (18+)» rūtiņu (atvērta,
 ne izkrītoša) -> «Sākt dienas izaicinājumu». Rezultāta lapa (r.html, saite vecākiem) arī sākas ar video.
+Angļu lapās pēc e-pasta parādās poga uz LinkedIn (latviešu lapās nav).
 """
 
 import html
@@ -101,8 +102,8 @@ def render_spele():
         "video": video_bloks.render(MAPE, SPELE), "sakt": e("sakt"),
         "meta": e("sakt_meta"),
         "agri": e("agri"), "kapec": e("agri_kapec"),
-        "forma": play_forma.render("play", vecaks=True),
-        "forma18": play_forma.render("play-18")}, SPELES_STARTS)
+        "forma": play_forma.render("play", vecaks=True, linkedin=valoda.en()),
+        "forma18": play_forma.render("play-18", linkedin=valoda.en())}, SPELES_STARTS)
 
 
 # -------------------------------------------------------------- rezultāts
@@ -138,7 +139,8 @@ def render_rezultats():
     return lapa(teksts("rez_virsraksts"), REZULTATS, REZ_SATURS % {
         "video": video_bloks.render(MAPE, REZULTATS),
         "agri": e("agri_vecakiem"), "kapec": e("agri_kapec"),
-        "forma": play_forma.render("rezultats", vecaks=True),
+        "forma": play_forma.render("rezultats", vecaks=True,
+                                   linkedin=valoda.en()),
         "izmeginat": e("izmeginat")}, REZ_STARTS,
         REZ_HEAD % {"t": e("zina_virsraksts"), "d": e("sakt_meta")})
 

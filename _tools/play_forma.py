@@ -32,7 +32,12 @@ HTML = """<form class="pl-forma" data-avots="%(avots)s" novalidate>
  aria-hidden="true">
 <p class="pl-piekr">%(piekrisana)s</p>
 <p class="pl-zina" role="status" aria-live="polite"></p>
-</form>"""
+%(linkedin)s</form>"""
+
+# Pēc e-pasta (tikai play/ lapās): poga sazināties ar Kārli LinkedIn.
+LINKEDIN = "https://www.linkedin.com/in/k%C4%81rlis-jirgensons-82a52a1a7/"
+LINKEDIN_HTML = """<a class="pl-poga pl-li" href="%s" target="_blank" rel="noopener" hidden>%s</a>
+"""
 
 
 # Pogas teksts lapās vecākiem (parent/, smart/) - personiskāks nekā bērnu
@@ -46,14 +51,18 @@ VECAKS = """<label class="pl-cb"><input type="checkbox" name="vecaks">
 """
 
 
-def render(avots, poga="pieteikties", vecaks=False):
+def render(avots, poga="pieteikties", vecaks=False, linkedin=False):
     """Forma; «avots» (play | rezultats | parent | smart) aiziet uz tabulu
     līdzi e-pastam; «poga» - pogas teksta atslēga play_teksti; «vecaks» -
-    vai virs e-pasta ir «Esmu vecāks (18+)» rūtiņa, kas jāatzīmē."""
+    vai virs e-pasta ir «Esmu vecāks (18+)» rūtiņa, kas jāatzīmē;
+    «linkedin» - vai pēc e-pasta parādās poga uz LinkedIn."""
     e = lambda k: html.escape(teksts(k))                       # noqa: E731
     return HTML % {"avots": avots, "epasts": e("epasts"),
                    "poga": e(poga), "piekrisana": e("piekrisana"),
-                   "vecaks": VECAKS % e("vecaks") if vecaks else ""}
+                   "vecaks": VECAKS % e("vecaks") if vecaks else "",
+                   "linkedin": LINKEDIN_HTML % (html.escape(LINKEDIN),
+                                                e("linkedin"))
+                   if linkedin else ""}
 
 
 JS = r"""
@@ -65,6 +74,7 @@ var PF=(function(){
     f.querySelector(".pl-ievade").hidden=true;
     f.querySelector(".pl-piekr").hidden=true;
     if(f.vecaks){f.vecaks.parentNode.hidden=true;}
+    var li=f.querySelector(".pl-li");if(li){li.hidden=false;}
     var z=f.querySelector(".pl-zina");
     z.textContent=T.paldies;z.className="pl-zina ok";
   }
