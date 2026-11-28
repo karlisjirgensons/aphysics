@@ -30,6 +30,7 @@ TEKSTI = {
                        "receive emails about Calcubo. Unsubscribe anytime."),
         "paldies": "Thank you! We'll email you when early access opens.",
         "slikts_epasts": "Please check the email address.",
+        "apstiprini_vecaks": "Please tick the box to confirm you're a parent (18+).",
         "nesanaca": "Couldn't send. Please try again.",
         "uzdevums": "Task {n} of 3",
         "izlaist": "Skip",
@@ -85,10 +86,10 @@ TEKSTI = {
         "sakt": "Sākt dienas izaicinājumu",
         "sakt_meta": "3 uzdevumi · 20 sekundes katram · katru dienu jauni",
         "vecaks": "Esmu vecāks (18 gadus vecs vai vecāks)",
-        "agri": "Saņem agrāko piekļuvi",
-        "agri_kapec": ("Mēs veidojam Calcubo: īsas ikdienas matemātikas "
-                       "spēles, kas parāda, kā bērnam veicas. Atstāj e-pastu, "
-                       "un tu būsi starp pirmajiem, kas saņems piekļuvi."),
+        "agri": "Saņem agro piekļuvi",
+        "agri_kapec": ("Mēs veidojam matemātikas platformu Calcubo. Atstāj "
+                       "e-pastu, un Tu būsi starp pirmajiem, kas saņems "
+                       "piekļuvi."),
         "agri_vecakiem": "Esi vecāks? Saņem agrāko piekļuvi",
         "epasts": "Tavs e-pasts",
         "pieteikties": "Saņemt agrāko piekļuvi",
@@ -98,6 +99,7 @@ TEKSTI = {
                        "jebkurā brīdī."),
         "paldies": "Paldies! Uzrakstīsim, kad agrā piekļuve būs atvērta.",
         "slikts_epasts": "Lūdzu, pārbaudi e-pasta adresi.",
+        "apstiprini_vecaks": "Lūdzu, atzīmē, ka esi vecāks (18+).",
         "nesanaca": "Neizdevās nosūtīt. Lūdzu, mēģini vēlreiz.",
         "uzdevums": "{n}. uzdevums no 3",
         "izlaist": "Izlaist",

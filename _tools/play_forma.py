@@ -22,7 +22,7 @@ from play_teksti import teksts
 ADRESE = ("https://script.google.com/macros/s/AKfycbzvB7sitENtYXHtWkIeWUJtB3hR4r1m_hChhWsbVROPrMsJ6-38dS2iyyrgdnEBeXHTKw/exec")
 
 HTML = """<form class="pl-forma" data-avots="%(avots)s" novalidate>
-<label class="pl-sl" for="pl-ep-%(avots)s">%(epasts)s</label>
+%(vecaks)s<label class="pl-sl" for="pl-ep-%(avots)s">%(epasts)s</label>
 <div class="pl-ievade">
 <input id="pl-ep-%(avots)s" type="email" name="epasts" required
  autocomplete="email" inputmode="email" placeholder="%(epasts)s">
@@ -40,12 +40,20 @@ HTML = """<form class="pl-forma" data-avots="%(avots)s" novalidate>
 POGA_VECAKIEM = "pieteikties_vecakiem"
 
 
-def render(avots, poga="pieteikties"):
+# «Esmu vecāks (18+)» rūtiņa: bez atzīmes forma nesūta.
+VECAKS = """<label class="pl-cb"><input type="checkbox" name="vecaks">
+<span>%s</span></label>
+"""
+
+
+def render(avots, poga="pieteikties", vecaks=False):
     """Forma; «avots» (play | rezultats | parent | smart) aiziet uz tabulu
-    līdzi e-pastam; «poga» - pogas teksta atslēga play_teksti."""
+    līdzi e-pastam; «poga» - pogas teksta atslēga play_teksti; «vecaks» -
+    vai virs e-pasta ir «Esmu vecāks (18+)» rūtiņa, kas jāatzīmē."""
     e = lambda k: html.escape(teksts(k))                       # noqa: E731
     return HTML % {"avots": avots, "epasts": e("epasts"),
-                   "poga": e(poga), "piekrisana": e("piekrisana")}
+                   "poga": e(poga), "piekrisana": e("piekrisana"),
+                   "vecaks": VECAKS % e("vecaks") if vecaks else ""}
 
 
 JS = r"""
@@ -56,6 +64,7 @@ var PF=(function(){
   function paldies(f){
     f.querySelector(".pl-ievade").hidden=true;
     f.querySelector(".pl-piekr").hidden=true;
+    if(f.vecaks){f.vecaks.parentNode.hidden=true;}
     var z=f.querySelector(".pl-zina");
     z.textContent=T.paldies;z.className="pl-zina ok";
   }
@@ -69,11 +78,14 @@ var PF=(function(){
       body:new URLSearchParams(dati)});
   }
 
-  /* Visas formas lapā; «r» - rezultāta kods, ja lapa to zina. */
-  function sak(r){
+  /* Visas formas lapā; «r» - rezultāta kods, ja lapa to zina; «tad» -
+     ko darīt, kad e-pasts ir atstāts (arī ja jau agrāk). */
+  function sak(r,tad){
+    tad=tad||function(){};
     var formas=document.querySelectorAll(".pl-forma");
     var bija=false;
     try{bija=localStorage.getItem(ATSLEGA)==="1";}catch(e){}
+    if(bija){tad();}
     Array.prototype.forEach.call(formas,function(f){
       if(bija){paldies(f);return;}
       f.addEventListener("submit",function(ev){
@@ -81,6 +93,8 @@ var PF=(function(){
         var ep=f.epasts.value.trim(),z=f.querySelector(".pl-zina"),
             poga=f.querySelector("button");
         if(f.web.value){paldies(f);return;}
+        if(f.vecaks&&!f.vecaks.checked){z.textContent=T.apstiprini_vecaks;
+          z.className="pl-zina kluda";f.vecaks.focus();return;}
         if(!RE.test(ep)){z.textContent=T.slikts_epasts;z.className="pl-zina kluda";
           f.epasts.focus();return;}
         if(!ADRESE){console.warn("play_forma.ADRESE nav iestatīta");
@@ -94,6 +108,7 @@ var PF=(function(){
           if(window.gtag){gtag("event","lead_submit",
             {source:f.getAttribute("data-avots")});}
           Array.prototype.forEach.call(formas,paldies);
+          tad();
         },function(){
           poga.disabled=false;
           z.textContent=T.nesanaca;z.className="pl-zina kluda";

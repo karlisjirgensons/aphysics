@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """«Cik labi zini bērna matemātiku» gaita: klase -> 5 uzdevumi -> rezultāts.
 
-Atbildes un rezultāts nekur netiek sūtīti; ja vecāks atstāj e-pastu, līdzi
-aiziet tikai izvēlētā klase (formas data-klase, play_forma) un valoda.
+Gaita: video + e-pasta forma -> (pēc e-pasta, PF.sak «tad») klases izvēle ->
+5 uzdevumi -> rezultāts. Atbildes un rezultāts nekur netiek sūtīti; ar
+e-pastu aiziet tikai valoda.
 
 Šis modulis zina tikai gaitu un rezultāta karti (SRP); uzdevumi -
 smart_uzdevumi (SU), solis - aptaujas_solis (AS), teikumi - smart_teksti
@@ -40,6 +41,16 @@ var SM=(function(){
     if(window.gtag){gtag("event","smart_start",{grade:k});}
   }
 
+  /* Pēc e-pasta: video un forma pazūd (video apstājas), atveras klases
+     izvēle kā jauna lapa. */
+  function klases(){
+    var v=$("#sm-ievads video");
+    if(v){v.pause();}
+    $("#sm-ievads").hidden=true;$("#sm-rez").hidden=true;
+    $("#sm-sakums").hidden=false;
+    window.scrollTo(0,0);
+  }
+
   function rad(){
     AS.solis($("#sm-jaut"),{n:i,k:uzd.length,jaut:uzd[i].q,
       opcijas:uzd[i].o,izveleta:atb[i],
@@ -69,9 +80,6 @@ var SM=(function(){
         '</span></li>';
     });
     $(".sm-karte").innerHTML=h+'</ul>';
-    $("#sm-cta").textContent=PT.f(T.cta,v);
-    Array.prototype.forEach.call(document.querySelectorAll(".pl-forma"),
-      function(f){f.setAttribute("data-klase",klase);});
     $("#sm-jaut").hidden=true;$("#sm-rez").hidden=false;
     window.scrollTo(0,0);
     if(window.gtag){gtag("event","smart_finish",{grade:klase,score:c});}
@@ -81,12 +89,10 @@ var SM=(function(){
   function sakt(){
     Array.prototype.forEach.call(document.querySelectorAll(".sm-klase"),
       function(b){b.onclick=function(){sak(+b.getAttribute("data-k"));};});
-    $("#sm-cita").onclick=function(){
-      $("#sm-rez").hidden=true;$("#sm-sakums").hidden=false;
-      window.scrollTo(0,0);};
+    $("#sm-cita").onclick=klases;
   }
 
-  return {sakt:sakt};
+  return {sakt:sakt,klases:klases};
 })();
 """
 

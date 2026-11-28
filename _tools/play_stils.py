@@ -35,20 +35,11 @@ CSS = """
 .pl-start{text-align:center}
 .pl-meta{color:var(--dim);font-size:.9rem}
 
-/* «Esmu vecāks» - atveras ar bultiņu */
-.pl-vecaks{background:var(--surface);border-radius:var(--r);
-  box-shadow:var(--sh);overflow:hidden}
-.pl-vecaks summary{display:flex;align-items:center;gap:.6rem;cursor:pointer;
-  list-style:none;padding:1rem;font-weight:600}
-.pl-vecaks summary::-webkit-details-marker{display:none}
-.pl-vecaks summary span{flex:1}
-.pl-vecaks summary::after{content:"";flex:none;width:.55rem;height:.55rem;
-  margin-right:.3rem;transform:rotate(45deg);transition:transform .15s;
-  border-right:2px solid var(--primary);border-bottom:2px solid var(--primary)}
-.pl-vecaks[open] summary::after{transform:rotate(225deg)}
-.pl-iekss{padding:0 1rem 1.1rem}
-
-/* E-pasta forma */
+/* E-pasta forma; «Esmu vecāks (18+)» rūtiņa virs tās */
+.pl-cb{display:flex;align-items:center;gap:.6rem;margin-top:.7rem;
+  font-weight:600;cursor:pointer}
+.pl-cb input{flex:none;width:1.3rem;height:1.3rem;margin:0;
+  accent-color:var(--violet);cursor:pointer}
 .pl-ievade{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
 .pl-ievade input{flex:1 1 13rem;min-width:0;min-height:2.9rem;
   padding:.55rem .9rem;border:1px solid var(--line);border-radius:var(--r-pill);

@@ -120,7 +120,18 @@ li.tema .pogas span{background:var(--bg);color:var(--dim);
   li.tema .pogas a,li.tema .pogas span{flex:1 1 auto;text-align:center}
 }
 </style>
-<style>
+<style>:root{--bg:#060D1F;--surface:#0D1830;--surface2:#14234A;--line:#22355F;--fg:#E5ECF8;--dim:#93A3C4;--primary:#A5B4FC;--violet:#A78BFA;--cyan:#67E8F9;--amber-ink:#FBBF24;--sh:0 1px 3px rgba(0,0,0,.5),0 0 0 1px rgba(103,232,249,.06);--sh-lg:0 10px 24px -6px rgba(56,189,248,.30)}
+body{background:radial-gradient(120% 60% at 50% 0%,#0F2147 0%,var(--bg) 60%)
+  fixed,var(--bg)}
+header{background:linear-gradient(135deg,#1E1B4B 0%,#312E81 45%,#0E7490 100%)}
+.pl-zina.ok{color:#34D399}
+.pl-zina.kluda,.pl-laiks.maz{color:#F87171}
+.pl-c .pl-z{background:rgba(52,211,153,.18);color:#34D399}
+.pl-w .pl-z{background:rgba(248,113,113,.18);color:#F87171}
+.pl-slava.labs{background:radial-gradient(circle at 50% 0%,
+  rgba(251,191,36,.22) 0%,rgba(251,191,36,0) 70%)}
+.pl-ievade input::placeholder{color:var(--dim)}
+
 .pl{max-width:34rem;margin:1.4rem auto 0;display:grid;gap:1rem}
 .pl [hidden]{display:none!important}
 /* Pogas ir pogas: pieskaroties nerodas teksta kursors, iezīmējums vai
@@ -152,20 +163,11 @@ li.tema .pogas span{background:var(--bg);color:var(--dim);
 .pl-start{text-align:center}
 .pl-meta{color:var(--dim);font-size:.9rem}
 
-/* «Esmu vecāks» - atveras ar bultiņu */
-.pl-vecaks{background:var(--surface);border-radius:var(--r);
-  box-shadow:var(--sh);overflow:hidden}
-.pl-vecaks summary{display:flex;align-items:center;gap:.6rem;cursor:pointer;
-  list-style:none;padding:1rem;font-weight:600}
-.pl-vecaks summary::-webkit-details-marker{display:none}
-.pl-vecaks summary span{flex:1}
-.pl-vecaks summary::after{content:"";flex:none;width:.55rem;height:.55rem;
-  margin-right:.3rem;transform:rotate(45deg);transition:transform .15s;
-  border-right:2px solid var(--primary);border-bottom:2px solid var(--primary)}
-.pl-vecaks[open] summary::after{transform:rotate(225deg)}
-.pl-iekss{padding:0 1rem 1.1rem}
-
-/* E-pasta forma */
+/* E-pasta forma; «Esmu vecāks (18+)» rūtiņa virs tās */
+.pl-cb{display:flex;align-items:center;gap:.6rem;margin-top:.7rem;
+  font-weight:600;cursor:pointer}
+.pl-cb input{flex:none;width:1.3rem;height:1.3rem;margin:0;
+  accent-color:var(--violet);cursor:pointer}
 .pl-ievade{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
 .pl-ievade input{flex:1 1 13rem;min-width:0;min-height:2.9rem;
   padding:.55rem .9rem;border:1px solid var(--line);border-radius:var(--r-pill);
@@ -262,6 +264,14 @@ li.tema .pogas span{background:var(--bg);color:var(--dim);
 .pl-otras{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 .pl-wa{background:#25D366;color:#fff}
 .pl-centrs{text-align:center}
+
+.vb{width:100%;max-width:12rem;margin:0 auto;border-radius:var(--r);
+  overflow:hidden;background:#000;transition:max-width .35s ease;
+  box-shadow:0 18px 40px -18px rgba(56,189,248,.45)}
+.vb.liels{max-width:34rem}
+.vb video{display:block;width:100%;aspect-ratio:9/16;max-height:78vh;
+  object-fit:contain;background:#000}
+@media (prefers-reduced-motion:reduce){.vb{transition:none}}
 </style>
 <script>
 (function(){
@@ -298,16 +308,17 @@ li.tema .pogas span{background:var(--bg);color:var(--dim);
 </header>
 <main class="pl">
 <section id="pl-sakums">
-<div class="pl-kartite pl-start">
-<button type="button" class="pl-poga pl-galvena pl-liela" id="pl-sakt">Sākt dienas izaicinājumu</button>
-<p class="pl-meta">3 uzdevumi · 20 sekundes katram · katru dienu jauni</p>
-</div>
-<details class="pl-vecaks">
-<summary><span>Esmu vecāks (18 gadus vecs vai vecāks)</span></summary>
-<div class="pl-iekss">
-<h2>Saņem agrāko piekļuvi</h2>
-<p>Mēs veidojam Calcubo: īsas ikdienas matemātikas spēles, kas parāda, kā bērnam veicas. Atstāj e-pastu, un tu būsi starp pirmajiem, kas saņems piekļuvi.</p>
+<figure class="vb">
+<video controls playsinline preload="metadata" poster="../../media/brain_lv.webp">
+<source src="../../media/brain_lv.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="pl-kartite">
+<h2>Saņem agro piekļuvi</h2>
+<p>Mēs veidojam matemātikas platformu Calcubo. Atstāj e-pastu, un Tu būsi starp pirmajiem, kas saņems piekļuvi.</p>
 <form class="pl-forma" data-avots="play" novalidate>
+<label class="pl-cb"><input type="checkbox" name="vecaks">
+<span>Esmu vecāks (18 gadus vecs vai vecāks)</span></label>
 <label class="pl-sl" for="pl-ep-play">Tavs e-pasts</label>
 <div class="pl-ievade">
 <input id="pl-ep-play" type="email" name="epasts" required
@@ -320,14 +331,17 @@ li.tema .pogas span{background:var(--bg);color:var(--dim);
 <p class="pl-zina" role="status" aria-live="polite"></p>
 </form>
 </div>
-</details>
+<div class="pl-kartite pl-start">
+<button type="button" class="pl-poga pl-galvena pl-liela" id="pl-sakt">Sākt dienas izaicinājumu</button>
+<p class="pl-meta">3 uzdevumi · 20 sekundes katram · katru dienu jauni</p>
+</div>
 </section>
 <section id="pl-spele" class="pl-kartite" hidden></section>
 <section id="pl-rezultats" hidden>
 <div class="pl-kartite"><div class="pl-karte"></div><div class="pl-dalities"></div></div>
 <div class="pl-kartite" id="pl-pieaug" hidden>
-<h2>Saņem agrāko piekļuvi</h2>
-<p>Mēs veidojam Calcubo: īsas ikdienas matemātikas spēles, kas parāda, kā bērnam veicas. Atstāj e-pastu, un tu būsi starp pirmajiem, kas saņems piekļuvi.</p>
+<h2>Saņem agro piekļuvi</h2>
+<p>Mēs veidojam matemātikas platformu Calcubo. Atstāj e-pastu, un Tu būsi starp pirmajiem, kas saņems piekļuvi.</p>
 <form class="pl-forma" data-avots="play-18" novalidate>
 <label class="pl-sl" for="pl-ep-play-18">Tavs e-pasts</label>
 <div class="pl-ievade">
@@ -344,7 +358,7 @@ li.tema .pogas span{background:var(--bg);color:var(--dim);
 </section>
 </main>
 <script>
-var PT={T:{"virsraksts": "Dienas izaicinājums", "rez_virsraksts": "Izaicinājuma rezultāts", "sakt": "Sākt dienas izaicinājumu", "sakt_meta": "3 uzdevumi · 20 sekundes katram · katru dienu jauni", "vecaks": "Esmu vecāks (18 gadus vecs vai vecāks)", "agri": "Saņem agrāko piekļuvi", "agri_kapec": "Mēs veidojam Calcubo: īsas ikdienas matemātikas spēles, kas parāda, kā bērnam veicas. Atstāj e-pastu, un tu būsi starp pirmajiem, kas saņems piekļuvi.", "agri_vecakiem": "Esi vecāks? Saņem agrāko piekļuvi", "epasts": "Tavs e-pasts", "pieteikties": "Saņemt agrāko piekļuvi", "pieteikties_vecakiem": "Palīdzēsim manam bērnam", "piekrisana": "Piesakoties tu apliecini, ka tev ir 18+ gadi, un piekrīti saņemt e-pastus par Calcubo. Atteikties var jebkurā brīdī.", "paldies": "Paldies! Uzrakstīsim, kad agrā piekļuve būs atvērta.", "slikts_epasts": "Lūdzu, pārbaudi e-pasta adresi.", "nesanaca": "Neizdevās nosūtīt. Lūdzu, mēģini vēlreiz.", "uzdevums": "{n}. uzdevums no 3", "izlaist": "Izlaist", "laiks_beidzas": "Laiks beidzās!", "pareizi": "Pareizi!", "nepareizi": "Ne gluži", "izlaists": "Izlaists", "precizitate": "Precizitāte", "atrums": "Ātrums", "no_3": "{c} no 3 uzdevumiem", "pret_labako": "no labākā spēlētāja tempa", "atruma_skaidrojums": "Labākie spēlētāji uzdevumu atrisina ~{top} s. Laiks vienai pareizai atbildei: {tavs} s.", "kopa_laiks": "Kopējais laiks: {s} s", "pareiza_atbilde": "Atbilde: {a}", "slava_3": "Perfekts rezultāts!", "slava_2": "Lieliski!", "slava_1": "Labs sākums!", "slava_0": "Nepadodies!", "motivacija": "Apskati atbildes zemāk un pamēģini saprast, kur bija kļūda. Rītdienas izaicinājumā vari pārspēt šo rezultātu!", "zime_3": "Visi 3 atrisināti", "zime_2": "Ass prāts", "slava_atri": "⚡ {top} s vai ātrāk vienai pareizai atbildei!", "slava_veikli": "⚡ Zibensātri!", "dalities": "Nosūtīt vecākiem", "pieaugusais": "Man ir 18+ gadi", "kopet": "Kopēt saiti", "nokopets": "Saite nokopēta!", "zina": "Šodienas Calcubo matemātikas izaicinājumā atrisināju {c} no 3 uzdevumiem! Mans rezultāts:", "zina_virsraksts": "Mans Calcubo dienas izaicinājuma rezultāts", "izmeginat": "Izmēģināt šodienas izaicinājumu", "slikta_saite": "Šī rezultāta saite ir bojāta.", "aprekini": "Aprēķini", "atver_iekavas": "Atver iekavas", "atrisini": "Atrisini", "no": "{p}% no {n}", "palielina": "{n}, palielināts par {p}%", "cik_procenti": "Cik % no {b} ir {a}?", "dala_no": "{d} no {n}", "laukums": "Taisnstūris {a} cm × {b} cm. Laukums?", "perimetrs": "Taisnstūris {a} cm × {b} cm. Perimetrs?", "lenkis": "Trijstūra leņķi: {a}° un {b}°. Trešais leņķis?", "procentos": "Izsaki procentos", "reiz": "·"},
+var PT={T:{"virsraksts": "Dienas izaicinājums", "rez_virsraksts": "Izaicinājuma rezultāts", "sakt": "Sākt dienas izaicinājumu", "sakt_meta": "3 uzdevumi · 20 sekundes katram · katru dienu jauni", "vecaks": "Esmu vecāks (18 gadus vecs vai vecāks)", "agri": "Saņem agro piekļuvi", "agri_kapec": "Mēs veidojam matemātikas platformu Calcubo. Atstāj e-pastu, un Tu būsi starp pirmajiem, kas saņems piekļuvi.", "agri_vecakiem": "Esi vecāks? Saņem agrāko piekļuvi", "epasts": "Tavs e-pasts", "pieteikties": "Saņemt agrāko piekļuvi", "pieteikties_vecakiem": "Palīdzēsim manam bērnam", "piekrisana": "Piesakoties tu apliecini, ka tev ir 18+ gadi, un piekrīti saņemt e-pastus par Calcubo. Atteikties var jebkurā brīdī.", "paldies": "Paldies! Uzrakstīsim, kad agrā piekļuve būs atvērta.", "slikts_epasts": "Lūdzu, pārbaudi e-pasta adresi.", "apstiprini_vecaks": "Lūdzu, atzīmē, ka esi vecāks (18+).", "nesanaca": "Neizdevās nosūtīt. Lūdzu, mēģini vēlreiz.", "uzdevums": "{n}. uzdevums no 3", "izlaist": "Izlaist", "laiks_beidzas": "Laiks beidzās!", "pareizi": "Pareizi!", "nepareizi": "Ne gluži", "izlaists": "Izlaists", "precizitate": "Precizitāte", "atrums": "Ātrums", "no_3": "{c} no 3 uzdevumiem", "pret_labako": "no labākā spēlētāja tempa", "atruma_skaidrojums": "Labākie spēlētāji uzdevumu atrisina ~{top} s. Laiks vienai pareizai atbildei: {tavs} s.", "kopa_laiks": "Kopējais laiks: {s} s", "pareiza_atbilde": "Atbilde: {a}", "slava_3": "Perfekts rezultāts!", "slava_2": "Lieliski!", "slava_1": "Labs sākums!", "slava_0": "Nepadodies!", "motivacija": "Apskati atbildes zemāk un pamēģini saprast, kur bija kļūda. Rītdienas izaicinājumā vari pārspēt šo rezultātu!", "zime_3": "Visi 3 atrisināti", "zime_2": "Ass prāts", "slava_atri": "⚡ {top} s vai ātrāk vienai pareizai atbildei!", "slava_veikli": "⚡ Zibensātri!", "dalities": "Nosūtīt vecākiem", "pieaugusais": "Man ir 18+ gadi", "kopet": "Kopēt saiti", "nokopets": "Saite nokopēta!", "zina": "Šodienas Calcubo matemātikas izaicinājumā atrisināju {c} no 3 uzdevumiem! Mans rezultāts:", "zina_virsraksts": "Mans Calcubo dienas izaicinājuma rezultāts", "izmeginat": "Izmēģināt šodienas izaicinājumu", "slikta_saite": "Šī rezultāta saite ir bojāta.", "aprekini": "Aprēķini", "atver_iekavas": "Atver iekavas", "atrisini": "Atrisini", "no": "{p}% no {n}", "palielina": "{n}, palielināts par {p}%", "cik_procenti": "Cik % no {b} ir {a}?", "dala_no": "{d} no {n}", "laukums": "Taisnstūris {a} cm × {b} cm. Laukums?", "perimetrs": "Taisnstūris {a} cm × {b} cm. Perimetrs?", "lenkis": "Trijstūra leņķi: {a}° un {b}°. Trešais leņķis?", "procentos": "Izsaki procentos", "reiz": "·"},
   f:function(s,v){return s.replace(/\{(\w+)\}/g,function(m,k){
     return k in v?v[k]:m;});}};
 
@@ -698,6 +712,7 @@ var PF=(function(){
   function paldies(f){
     f.querySelector(".pl-ievade").hidden=true;
     f.querySelector(".pl-piekr").hidden=true;
+    if(f.vecaks){f.vecaks.parentNode.hidden=true;}
     var z=f.querySelector(".pl-zina");
     z.textContent=T.paldies;z.className="pl-zina ok";
   }
@@ -711,11 +726,14 @@ var PF=(function(){
       body:new URLSearchParams(dati)});
   }
 
-  /* Visas formas lapā; «r» - rezultāta kods, ja lapa to zina. */
-  function sak(r){
+  /* Visas formas lapā; «r» - rezultāta kods, ja lapa to zina; «tad» -
+     ko darīt, kad e-pasts ir atstāts (arī ja jau agrāk). */
+  function sak(r,tad){
+    tad=tad||function(){};
     var formas=document.querySelectorAll(".pl-forma");
     var bija=false;
     try{bija=localStorage.getItem(ATSLEGA)==="1";}catch(e){}
+    if(bija){tad();}
     Array.prototype.forEach.call(formas,function(f){
       if(bija){paldies(f);return;}
       f.addEventListener("submit",function(ev){
@@ -723,6 +741,8 @@ var PF=(function(){
         var ep=f.epasts.value.trim(),z=f.querySelector(".pl-zina"),
             poga=f.querySelector("button");
         if(f.web.value){paldies(f);return;}
+        if(f.vecaks&&!f.vecaks.checked){z.textContent=T.apstiprini_vecaks;
+          z.className="pl-zina kluda";f.vecaks.focus();return;}
         if(!RE.test(ep)){z.textContent=T.slikts_epasts;z.className="pl-zina kluda";
           f.epasts.focus();return;}
         if(!ADRESE){console.warn("play_forma.ADRESE nav iestatīta");
@@ -736,6 +756,7 @@ var PF=(function(){
           if(window.gtag){gtag("event","lead_submit",
             {source:f.getAttribute("data-avots")});}
           Array.prototype.forEach.call(formas,paldies);
+          tad();
         },function(){
           poga.disabled=false;
           z.textContent=T.nesanaca;z.className="pl-zina kluda";
@@ -833,7 +854,16 @@ var PS=(function(){
 })();
 
 
-document.getElementById("pl-sakt").onclick=PS.sak;
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll(".vb video"),
+    function(v){v.addEventListener("play",function(){
+      v.parentNode.classList.add("liels");});});
+})();
+
+
+document.getElementById("pl-sakt").onclick=function(){
+  var v=document.querySelector(".vb video");if(v){v.pause();}  /* video paslēpjas */
+  PS.sak();};
 PF.sak("");
 </script>
 </div>

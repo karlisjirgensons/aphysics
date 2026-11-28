@@ -35,11 +35,6 @@ TEKSTI = {
                  "different from when we were at school. You don't need to "
                  "know everything to help your child - being there matters "
                  "most."),
-        "cta_v": "We're here for you and your child",
-        "cta": ("We're building Calcubo to help parents like you: short "
-                "daily math practice made for grade {n}, with clear "
-                "explanations, so you can help without stress. Leave your "
-                "email and we'll let you know when it's ready."),
         "cita_klase": "Try another grade",
     },
     "lv": {
@@ -66,12 +61,6 @@ TEKSTI = {
         "zems": ("Tieši tā jūtas daudzi vecāki. Tēmas un metodes ir citas "
                  "nekā mūsu skolas laikā. Lai palīdzētu bērnam, nav jāzina "
                  "viss - vissvarīgākais ir būt blakus."),
-        "cta_v": "Mēs esam šeit - tev un tavam bērnam",
-        "cta": ("Mēs veidojam Calcubo, lai palīdzētu tādiem vecākiem kā tu: "
-                "īsi ikdienas matemātikas uzdevumi tieši {n}. klasei ar "
-                "skaidriem paskaidrojumiem, lai tu vari palīdzēt bez "
-                "stresa. Atstāj e-pastu, un mēs tev pastāstīsim, kad tas "
-                "būs gatavs."),
         "cita_klase": "Izmēģināt citu klasi",
     },
 }

@@ -10,6 +10,7 @@ import aptaujas_solis
 import play_stils
 
 CSS = """
+#sm-ievads{display:grid;gap:1rem}
 .sm-klases-v{margin:1rem 0 .5rem;font-weight:600;color:var(--dim)}
 .sm-klases{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}
 .sm-klases .pl-poga{min-height:3.4rem;padding:.5rem .3rem;white-space:nowrap;

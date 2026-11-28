@@ -13,7 +13,11 @@ Lapas karkass, galva un valodu pārslēgs ir tie paši, kas visā vietnē
 (divvalodu_lapa, kas tos ņem no site_index). Šis modulis tikai
 saliek lapas no gatavām daļām (SRP): teikumi - play_teksti, uzdevumi -
 play_uzdevumi, rezultāts - play_rezultats, spēle - play_spele, dalīšanās -
-play_dalisana, e-pasta forma - play_forma, stils - play_stils.
+play_dalisana, e-pasta forma - play_forma, stils - play_stils, tumšais
+izskats - tumss_stils, video augšā - video_bloks.
+
+Lapas secība: video -> e-pasta forma ar «Esmu vecāks (18+)» rūtiņu (atvērta,
+ne izkrītoša) -> «Sākt dienas izaicinājumu». Rezultāta lapa (r.html, saite vecākiem) arī sākas ar video.
 """
 
 import html
@@ -27,7 +31,9 @@ import play_spele
 import play_stils
 import play_teksti
 import play_uzdevumi
+import tumss_stils
 import valoda
+import video_bloks
 from play_teksti import teksts
 
 MAPE = "play"
@@ -48,28 +54,29 @@ def skripts(starts):
     return "<script>%s</script>" % "\n".join([
         play_teksti.js(), play_uzdevumi.js(), play_slava.js(),
         play_rezultats.js(),
-        play_dalisana.js(), play_forma.js(), play_spele.js(), starts])
+        play_dalisana.js(), play_forma.js(), play_spele.js(),
+        video_bloks.js(), starts])
 
 
 def lapa(virsraksts, kas, saturs, starts, head=""):
+    """Lapa ar Calcubo video augšā - tumšā izskatā, lai saskan ar video."""
     return divvalodu_lapa.lapa(virsraksts, MAPE, kas, saturs,
-                               skripts(starts), play_stils.css(), head)
+                               skripts(starts), tumss_stils.css() +
+                               play_stils.css() + video_bloks.css(), head)
 
 
 # ------------------------------------------------------------------ spēle
 SPELES_SATURS = """<section id="pl-sakums">
-<div class="pl-kartite pl-start">
-<button type="button" class="pl-poga pl-galvena pl-liela" id="pl-sakt">%(sakt)s</button>
-<p class="pl-meta">%(meta)s</p>
-</div>
-<details class="pl-vecaks">
-<summary><span>%(vecaks)s</span></summary>
-<div class="pl-iekss">
+%(video)s
+<div class="pl-kartite">
 <h2>%(agri)s</h2>
 <p>%(kapec)s</p>
 %(forma)s
 </div>
-</details>
+<div class="pl-kartite pl-start">
+<button type="button" class="pl-poga pl-galvena pl-liela" id="pl-sakt">%(sakt)s</button>
+<p class="pl-meta">%(meta)s</p>
+</div>
 </section>
 <section id="pl-spele" class="pl-kartite" hidden></section>
 <section id="pl-rezultats" hidden>
@@ -82,21 +89,25 @@ SPELES_SATURS = """<section id="pl-sakums">
 </section>"""
 
 SPELES_STARTS = """
-document.getElementById("pl-sakt").onclick=PS.sak;
+document.getElementById("pl-sakt").onclick=function(){
+  var v=document.querySelector(".vb video");if(v){v.pause();}  /* video paslēpjas */
+  PS.sak();};
 PF.sak("");
 """
 
 
 def render_spele():
     return lapa(teksts("virsraksts"), SPELE, SPELES_SATURS % {
-        "sakt": e("sakt"), "meta": e("sakt_meta"), "vecaks": e("vecaks"),
+        "video": video_bloks.render(MAPE, SPELE), "sakt": e("sakt"),
+        "meta": e("sakt_meta"),
         "agri": e("agri"), "kapec": e("agri_kapec"),
-        "forma": play_forma.render("play"),
+        "forma": play_forma.render("play", vecaks=True),
         "forma18": play_forma.render("play-18")}, SPELES_STARTS)
 
 
 # -------------------------------------------------------------- rezultāts
-REZ_SATURS = """<section class="pl-kartite"><div class="pl-karte"></div></section>
+REZ_SATURS = """%(video)s
+<section class="pl-kartite"><div class="pl-karte"></div></section>
 <section class="pl-kartite">
 <h2>%(agri)s</h2>
 <p>%(kapec)s</p>
@@ -125,8 +136,9 @@ REZ_HEAD = """<meta name="robots" content="noindex">
 
 def render_rezultats():
     return lapa(teksts("rez_virsraksts"), REZULTATS, REZ_SATURS % {
+        "video": video_bloks.render(MAPE, REZULTATS),
         "agri": e("agri_vecakiem"), "kapec": e("agri_kapec"),
-        "forma": play_forma.render("rezultats"),
+        "forma": play_forma.render("rezultats", vecaks=True),
         "izmeginat": e("izmeginat")}, REZ_STARTS,
         REZ_HEAD % {"t": e("zina_virsraksts"), "d": e("sakt_meta")})
 
