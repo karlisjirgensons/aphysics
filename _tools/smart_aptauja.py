@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """«Cik labi zini bērna matemātiku» gaita: klase -> 5 uzdevumi -> rezultāts.
 
-Gaita: video + e-pasta forma -> (pēc e-pasta, PF.sak «tad») klases izvēle ->
-5 uzdevumi -> rezultāts. Atbildes un rezultāts nekur netiek sūtīti; ar
+Gaita: video + e-pasta forma (paliek augšā vienmēr) -> pēc e-pasta (PF.sak
+«tad», arī ja atstāts agrāk) zem tās klases izvēle -> 5 uzdevumi ->
+rezultāts; uz katru nākamo daļu lapa aizritina. Atbildes un rezultāts nekur netiek sūtīti; ar
 e-pastu aiziet tikai valoda.
 
 Šis modulis zina tikai gaitu un rezultāta karti (SRP); uzdevumi -
@@ -34,21 +35,23 @@ var SM=(function(){
       ok:o.map(function(x){return x.ok;}).indexOf(true)};
   }
 
+  /* Video un e-pasta forma lapas augšā paliek vienmēr; pārējais ir zem
+     tām, un uz to lapa aizritina pati. */
+  function uz(s){$(s).scrollIntoView({behavior:"smooth",block:"start"});}
+
   function sak(k){
+    var v=$("#sm-ievads video");
+    if(v){v.pause();}
     klase=k;uzd=SU[k].map(sajauc);atb=[];i=0;
     $("#sm-sakums").hidden=true;$("#sm-rez").hidden=true;
-    $("#sm-jaut").hidden=false;rad();
+    $("#sm-jaut").hidden=false;rad();uz("#sm-jaut");
     if(window.gtag){gtag("event","smart_start",{grade:k});}
   }
 
-  /* Pēc e-pasta: video un forma pazūd (video apstājas), atveras klases
-     izvēle kā jauna lapa. */
+  /* Pēc e-pasta (arī agrāk atstāta) zem formas parādās klases izvēle. */
   function klases(){
-    var v=$("#sm-ievads video");
-    if(v){v.pause();}
-    $("#sm-ievads").hidden=true;$("#sm-rez").hidden=true;
+    $("#sm-rez").hidden=true;$("#sm-jaut").hidden=true;
     $("#sm-sakums").hidden=false;
-    window.scrollTo(0,0);
   }
 
   function rad(){
@@ -81,7 +84,7 @@ var SM=(function(){
     });
     $(".sm-karte").innerHTML=h+'</ul>';
     $("#sm-jaut").hidden=true;$("#sm-rez").hidden=false;
-    window.scrollTo(0,0);
+    uz("#sm-rez");
     if(window.gtag){gtag("event","smart_finish",{grade:klase,score:c});}
   }
 
@@ -89,7 +92,7 @@ var SM=(function(){
   function sakt(){
     Array.prototype.forEach.call(document.querySelectorAll(".sm-klase"),
       function(b){b.onclick=function(){sak(+b.getAttribute("data-k"));};});
-    $("#sm-cita").onclick=klases;
+    $("#sm-cita").onclick=function(){klases();uz("#sm-sakums");};
   }
 
   return {sakt:sakt,klases:klases};

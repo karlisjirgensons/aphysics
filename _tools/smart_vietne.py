@@ -4,10 +4,10 @@
     smart/index.html      angliski
     smart/lv/index.html   latviski
 
-Lapa sākas ar Calcubo video (video_bloks) un «Saņem agrāko piekļuvi»
-formu - to pašu, kas calcubo.lv/play (play_forma) ar avotu «smart». Kad
-vecāks atstāj e-pastu (vai jau atstājis agrāk), video un forma pazūd un kā
-jauna lapa atveras klases izvēle (1-9); tad 5 tās klases uzdevumi un
+Lapa sākas ar Calcubo video (video_bloks) un «Saņem agro piekļuvi»
+formu - to pašu, kas calcubo.lv/play (play_forma) ar avotu «smart»; tie
+paliek augšā vienmēr. Kad vecāks atstāj e-pastu (vai jau atstājis agrāk),
+zem formas parādās klases izvēle (1-9); tad 5 tās klases uzdevumi un
 rezultāts ar sirsnīgu vārdu - formas tur vairs nav. Izskats tumšs
 (tumss_stils), lai saskan ar video.
 
