@@ -89,7 +89,8 @@ def render():
         agri=html.escape(play_teksti.teksts("agri")),
         kapec=html.escape(play_teksti.teksts("agri_kapec")),
         klases=klasu_pogas(),
-        forma=play_forma.render(AVOTS, play_forma.POGA_VECAKIEM, vecaks=True))
+        forma=play_forma.render(AVOTS, play_forma.POGA_VECAKIEM, vecaks=True,
+                                 linkedin=valoda.en()))
     return divvalodu_lapa.lapa(teksts("virsraksts"), MAPE, LAPA, saturs,
                                skripts(), tumss_stils.css() +
                                smart_stils.css() + video_bloks.css())
